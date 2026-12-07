@@ -2,7 +2,7 @@
 
 A four-button controller for a 5 V unipolar stepper motor, written in C51 for the STC89C52. The Proteus project uses a compatible AT89C52 at 12 MHz. Two seven-segment displays show the selected speed and the current motion state.
 
-I built this controller for my microcontroller course and published the finished design so others can run the same circuit, change the firmware, and check the measurements. — Zihan Ding
+I built this controller for my microcontroller course and published the finished design so others can run the same circuit, change the firmware, and check the measurements. 
 
 ![Eight captured display states, from power-on through forward and reverse operation to stop](docs/images/display-states.png)
 
