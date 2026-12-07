@@ -1,0 +1,13 @@
+.DS_Store
+__pycache__/
+Listings/
+Objects/*
+!Objects/StepMotor.hex
+/Build.log
+/Simulate.log
+/StepMotorSim.*
+*.workspace
+*.pdsbak
+*.uvgui*
+*.uvguix*
+*.bak

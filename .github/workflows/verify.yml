@@ -1,0 +1,19 @@
+name: Verify simulation records
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check firmware and project identity
+        run: sha256sum --check Verification/SHA256SUMS
+      - name: Replay the recorded MCU and shaft checks
+        run: |
+          python Verification/check_trace.py
+          python Verification/check_shaft.py
+          git diff --exit-code -- Verification/Speed_results.csv

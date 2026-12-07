@@ -1,0 +1,6 @@
+* text=auto
+*.hex -text
+*.pdsprj binary
+*.png binary
+*.csv -text
+*.log -text

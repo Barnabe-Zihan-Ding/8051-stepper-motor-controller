@@ -1,0 +1,8 @@
+﻿state,target_rpm,start_time_s,end_time_s,start_angle_deg,end_angle_deg,unwrapped_delta_deg,shaft_rpm,absolute_error_percent,start_screenshot,end_screenshot
+F1,5,4.447820,5.347820,133.0,160.0,27.000,5.000,0.000,Shaft/F1_1.png,Shaft/F1_2.png
+F2,15,66.225004,66.543502,213.0,242.0,29.000,15.175,1.169,Shaft/F2_1.png,Shaft/F2_2.png
+F3,30,66.969745,67.118094,297.0,324.0,27.000,30.334,1.113,Shaft/F3_1.png,Shaft/F3_2.png
+r1,-5,155.707274,157.757274,53.3,352.0,-61.300,-4.984,0.325,Shaft/r1_1.png,Shaft/r1_2.png
+r2,-15,141.784125,142.405325,139.0,82.8,-56.200,-15.078,0.522,Shaft/r2_1.png,Shaft/r2_2.png
+r3,-30,146.897282,147.209605,294.0,238.0,-56.000,-29.884,0.388,Shaft/r3_1.png,Shaft/r3_2.png
+S2,0,83.610478,84.910478,321.0,321.0,0.000,0.000,0.000,Shaft/S2_1.png,Shaft/S2_2.png
