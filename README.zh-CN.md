@@ -4,11 +4,13 @@
 
 用四个按键控制一台 5 V 单极性步进电机的启停、方向和转速。固件采用 C51 编写，目标单片机为 STC89C52。Proteus 电路使用兼容的 AT89C52 模型，时钟为 12 MHz。两位数码管分别显示选定档位和当前运动状态。
 
+[下载 v1.0.0](https://github.com/Barnabe-Zihan-Ding/8051-stepper-motor-controller/archive/refs/tags/v1.0.0.zip) · [运行仿真](#运行电路) · [实测结果](#输出轴转速与目标值相差多少)
+
 ![三档换向慢放。按下 DIR 后，正向指令角继续增加约 55.8°，随后保持末相，再沿反方向加速。](docs/images/gear-three-reversal.gif)
 
 以按下 **DIR** 的时刻为零点，左侧指针按半步数累计指令角。减速期间，指令角继续向前增加约 **55.8°**，随后进入末相保持并开始反转。右侧转速曲线由同一份 Keil 相位记录换算。图底的两个稳态轴速则分别来自 Proteus 电机模型的轴角读数。[动画数据与绘图说明（英文）](docs/verification.md#reading-the-reversal-animation)
 
-我为单片机课程设计制作了这台控制器。完成后，我将电路、固件和测量记录一并开源，方便读者运行同一套仿真、修改程序，并用自己的读数复核结果。
+我为单片机课程设计制作了这台控制器。完成后，我将电路、固件和测量记录一并开源，方便读者运行同一套仿真、修改程序，并用自己的读数复核结果。 — [Zihan Ding](https://github.com/Barnabe-Zihan-Ding)
 
 ## 运行电路
 
