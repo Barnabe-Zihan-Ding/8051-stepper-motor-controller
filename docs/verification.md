@@ -39,6 +39,12 @@ The [input schedule](../Simulate.ini) injects an 8 ms START pulse, then a valid 
 
 The largest steady-state speed error inferred from the phase train is 0.061% in magnitude. The interval between the last advancing phase and the first reverse phase measures 102.20 ms; this interval includes the energized dwell and the time to the next recorded transition. The shaft-speed table measures the separate mechanical response of the simulated motor.
 
+## Reading the reversal animation
+
+The README slows down the 1.020–2.480 s interval of the Keil run. The DIR input falls at 1.200 s. The dial subtracts the phase count at that instant and assigns 360° / 4,096 to each subsequent signed half-step. It reaches +55.81° at the last forward edge. The speed curve uses eight consecutive half-step intervals in one direction. The shaded band spans the last forward edge at 1.707800 s to the first reverse edge at 1.810000 s. The curve resumes once eight reverse intervals are available. Blue and coral denote forward and reverse motion.
+
+The two numbers beneath the plot are the signed F3 and r3 speeds from the independent Proteus shaft table above. To regenerate the GIF from the repository root, install Pillow and matplotlib, then run `python docs/figures/render_reversal.py`.
+
 ## Troubleshooting a stationary shaft
 
 During development, the gear-2 display indicated forward motion while the motor readout stayed at 0°. Comparing two timestamps exposed the loss of tracking. The final project uses a generic unloaded motor model with winding inductance 100 µH and the model's Maximum RPM parameter set to 50,000. These choices reproduce the numerical demonstration. Physical pull-out torque, rotor inertia and allowable load require measurements on a real motor.

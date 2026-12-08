@@ -4,9 +4,11 @@
 
 A four-button controller for a 5 V unipolar stepper motor, written in C51 for the STC89C52. The Proteus project uses a compatible AT89C52 at 12 MHz. Two seven-segment displays show the selected speed and the current motion state.
 
-I built this controller for my microcontroller course and published the finished design so others can run the same circuit, change the firmware, and check the measurements. 
+![Slow-motion replay of a gear-3 reversal: the command advances another 55.8 degrees, holds the last phase, then moves in reverse.](docs/images/gear-three-reversal.gif)
 
-![Eight captured display states, from power-on through forward and reverse operation to stop](docs/images/display-states.png)
+The dial counts half-steps from the instant **DIR** is pressed. The command advances another **55.8°** before reversing. The plot follows the same Keil trace; the two shaft speeds below it come from separate Proteus measurements. [Data and figure notes](docs/verification.md#reading-the-reversal-animation).
+
+I built this controller for my microcontroller course and published the finished design so others can run the same circuit, change the firmware, and check the measurements.
 
 ## Run the circuit
 
@@ -21,6 +23,8 @@ I built this controller for my microcontroller course and published the finished
 | STOP | P3.1 | Stop and de-energize all windings; takes priority over simultaneous commands |
 | DIR | P3.2 | Toggle the requested direction |
 | SPEED | P3.3 | Cycle through 5, 15 and 30 rpm |
+
+![Eight captured display states, from power-on through forward and reverse operation to stop](docs/images/display-states.png)
 
 ## How closely does the shaft follow the command?
 
