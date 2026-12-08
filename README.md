@@ -17,6 +17,10 @@ I built this controller for my microcontroller course and published the finished
 3. Click **Run**. The upper display reads **1** and the lower display reads **S**. Press and release the **START** switch body. The lower display changes to **F**, and the shaft angle on **M1** advances. Hold each press and each release for at least 20 ms of *simulation time*. The small red toggle beside the switch latches it.
 4. Press **SPEED** twice to visit gears 2 and 3. Press **DIR** and watch the controller slow down, briefly show **S**, then show **r** as the angle decreases. Press **STOP** to release all four phases. The gear selection remains visible.
 
+[![First-run guide showing the START switch body, both display digits and the M1 shaft-angle readout](docs/images/first-run-guide.png)](https://raw.githubusercontent.com/Barnabe-Zihan-Ding/8051-stepper-motor-controller/main/docs/images/forward-gear-1.png)
+
+Select the guide to open the full-resolution Proteus capture.
+
 | Control | MCU pin | Effect |
 | --- | --- | --- |
 | START | P3.0 | Start in the selected direction and ramp to the selected gear |
@@ -28,15 +32,13 @@ I built this controller for my microcontroller course and published the finished
 
 ## How closely does the shaft follow the command?
 
-The table shows signed shaft speeds calculated from pairs of native Proteus angle readings. The largest absolute relative error across all six moving states is **1.169%**. The [measurement walkthrough](docs/verification.md) includes the equation, simulator settings, raw readings, and a separate check of the MCU phase timing.
+Select a measured speed to see its two Proteus readouts and the calculation. The largest absolute relative error across all six moving states is **1.169%**. The [measurement walkthrough](docs/verification.md) includes the equation, simulator settings, raw readings, and a separate check of the MCU phase timing.
 
 | Gear | Target magnitude (rpm) | Forward shaft (rpm) | Reverse shaft (rpm) |
 | ---: | ---: | ---: | ---: |
-| 1 | 5 | +5.000 | −4.984 |
-| 2 | 15 | +15.175 | −15.078 |
-| 3 | 30 | +30.334 | −29.884 |
-
-[![Complete Proteus schematic with MCU, driver, motor, display and switches](docs/images/schematic.png)](docs/images/schematic.png)
+| 1 | 5 | [+5.000](docs/measurements/forward-gear-1.md) | [−4.984](docs/measurements/reverse-gear-1.md) |
+| 2 | 15 | [+15.175](docs/measurements/forward-gear-2.md) | [−15.078](docs/measurements/reverse-gear-2.md) |
+| 3 | 30 | [+30.334](docs/measurements/forward-gear-3.md) | [−29.884](docs/measurements/reverse-gear-3.md) |
 
 ## Build and verify
 
@@ -59,7 +61,7 @@ The first reads the bundled Keil trace and regenerates the phase-derived speed t
 
 | Path | Contents |
 | --- | --- |
-| [StepMotor.pdsprj](StepMotor.pdsprj), [Objects](Objects) | Runnable schematic and prebuilt Intel HEX |
+| [StepMotor.pdsprj](StepMotor.pdsprj), [Objects](Objects) | Runnable [schematic](docs/images/schematic.png) and prebuilt Intel HEX |
 | [StepMotor.uvproj](StepMotor.uvproj), [src](src), [inc](inc) | Keil project, five firmware modules, and headers |
 | [Simulate.ini](Simulate.ini) | Debugger input schedule and phase/display capture |
 | [Verification](Verification) | Build log, timestamped trace, speed tables, and shaft-angle captures |
